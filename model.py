@@ -24,7 +24,16 @@ def deletar_livro(nome):
         con.execute('''
         DELETE FROM livros
         WHERE nome = ?;
-        ''', (nome))
+        ''', [nome])
+        con.commit()
+
+def atualizar_livro(nome, novo_nome, novo_autor):
+    with sqlite3.connect('livros.db') as con:
+        con.execute('''
+        UPDATE livros
+        SET nome = ?, autor = ?
+        WHERE nome = ?;
+        ''', (novo_nome, novo_autor, nome))
         con.commit()
 
 def setup():
